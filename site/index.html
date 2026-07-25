@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>金手培訓 Gold Hand Programming</title>
+  <meta name="description" content="高級中等學校技藝競賽選手（程式設計）培訓教材：Python 基礎、演算法、競賽技巧、DOMjudge 練習與歷屆試題。" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏆</text></svg>" />
+  <style>
+    :root {
+      --bg: #0d1117;
+      --bg-soft: #161b22;
+      --bg-card: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --text-muted: #8b949e;
+      --accent: #f5c542;
+      --accent-2: #58a6ff;
+      --shadow: 0 1px 3px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.25);
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f6f8fa;
+        --bg-soft: #ffffff;
+        --bg-card: #ffffff;
+        --border: #d0d7de;
+        --text: #1f2328;
+        --text-muted: #59636e;
+        --accent: #c99700;
+        --accent-2: #0969da;
+        --shadow: 0 1px 3px rgba(31,35,40,.08), 0 8px 24px rgba(31,35,40,.06);
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent-2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+    /* Hero */
+    header.hero {
+      background:
+        radial-gradient(1200px 400px at 80% -10%, rgba(245,197,66,.18), transparent 60%),
+        radial-gradient(900px 400px at 0% 0%, rgba(88,166,255,.12), transparent 55%);
+      border-bottom: 1px solid var(--border);
+      padding: 72px 0 56px;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 13px;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 14px;
+      margin-bottom: 22px;
+      background: var(--bg-soft);
+    }
+    .hero h1 {
+      font-size: clamp(30px, 6vw, 48px);
+      margin: 0 0 8px;
+      letter-spacing: .5px;
+    }
+    .hero .en { color: var(--accent); }
+    .hero p.lead {
+      max-width: 660px;
+      margin: 18px auto 0;
+      color: var(--text-muted);
+      font-size: clamp(15px, 2.4vw, 18px);
+    }
+    .cta {
+      margin-top: 30px;
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 15px;
+      border: 1px solid var(--border);
+      transition: transform .12s ease, border-color .12s ease;
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn.primary { background: var(--accent); color: #1a1400; border-color: transparent; }
+    .btn.ghost { background: var(--bg-soft); color: var(--text); }
+
+    /* Sections */
+    section { padding: 56px 0; border-bottom: 1px solid var(--border); }
+    section h2 {
+      font-size: clamp(22px, 4vw, 28px);
+      margin: 0 0 6px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    section h2 .dot { width: 10px; height: 10px; border-radius: 3px; background: var(--accent); display: inline-block; }
+    section > .wrap > p.section-desc { color: var(--text-muted); margin: 0 0 28px; max-width: 720px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      transition: transform .14s ease, border-color .14s ease;
+    }
+    .card:hover { transform: translateY(-3px); border-color: var(--accent); }
+    .card h3 { margin: 0 0 6px; font-size: 17px; }
+    .card .num {
+      font-size: 12px; font-weight: 700; color: var(--accent);
+      letter-spacing: 1px; text-transform: uppercase;
+    }
+    .card p { margin: 8px 0 0; color: var(--text-muted); font-size: 14px; }
+    .card a.more { display: inline-block; margin-top: 12px; font-size: 14px; font-weight: 600; }
+
+    /* Stats */
+    .stats { display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; margin-top: 34px; }
+    .stat { text-align: center; }
+    .stat .n { font-size: clamp(26px, 5vw, 36px); font-weight: 800; color: var(--accent); }
+    .stat .l { font-size: 13px; color: var(--text-muted); }
+
+    /* Table of notebooks */
+    .table-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
+    table { border-collapse: collapse; width: 100%; font-size: 14px; }
+    th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th { background: var(--bg-soft); color: var(--text-muted); font-weight: 600; position: sticky; top: 0; }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: rgba(128,128,128,.06); }
+    td.topic { white-space: normal; }
+    code { background: rgba(128,128,128,.15); padding: 1px 6px; border-radius: 5px; font-size: .9em; }
+
+    /* Steps */
+    ol.steps { counter-reset: step; list-style: none; padding: 0; max-width: 720px; }
+    ol.steps li {
+      position: relative; padding: 0 0 22px 52px; margin: 0;
+    }
+    ol.steps li::before {
+      counter-increment: step; content: counter(step);
+      position: absolute; left: 0; top: -2px;
+      width: 34px; height: 34px; border-radius: 50%;
+      background: var(--accent); color: #1a1400;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800;
+    }
+    ol.steps li:not(:last-child)::after {
+      content: ""; position: absolute; left: 16px; top: 34px; bottom: 4px;
+      width: 2px; background: var(--border);
+    }
+    ol.steps li strong { display: block; margin-bottom: 2px; }
+    ol.steps li span { color: var(--text-muted); font-size: 14px; }
+
+    footer { padding: 40px 0 60px; text-align: center; color: var(--text-muted); font-size: 14px; }
+    footer a { color: var(--text-muted); text-decoration: underline; }
+    .note { font-size: 13px; color: var(--text-muted); margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <span class="badge">高級中等學校技藝競賽 · 程式設計職種培訓教材</span>
+      <h1>🏆 金手培訓<br /><span class="en">Gold Hand Programming</span></h1>
+      <p class="lead">
+        以「全國高級中等學校學生商業類技藝競賽－程式設計職種」為目標的 Python 培訓課程，
+        涵蓋基礎語法、演算法與時間複雜度、競賽解題技巧、DOMjudge 線上評測與歷屆試題。
+      </p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/stwater20/gold-hand-traning-programming">前往 GitHub Repo</a>
+        <a class="btn ghost" href="#content">瀏覽教材內容</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="n">29</div><div class="l">Python 教學筆記本</div></div>
+        <div class="stat"><div class="n">5</div><div class="l">演算法主題</div></div>
+        <div class="stat"><div class="n">5</div><div class="l">DOMjudge 練習題</div></div>
+        <div class="stat"><div class="n">19</div><div class="l">歷屆試題題庫</div></div>
+      </div>
+    </div>
+  </header>
+
+  <section id="content">
+    <div class="wrap">
+      <h2><span class="dot"></span>教材內容一覽</h2>
+      <p class="section-desc">
+        由三重商工資料處理科林易民老師與陳勝舢博士共同製作。內容以滾動式方式持續新增，
+        建議依下列順序循序學習。
+      </p>
+      <div class="grid">
+        <div class="card">
+          <div class="num">Notebooks</div>
+          <h3>Python 教學筆記本</h3>
+          <p>0～28 號 Jupyter Notebook，從 f-string、複製語意，逐步到快速 I/O、效能優化與競賽常用內建函式。</p>
+          <a class="more" href="#notebooks">查看清單 →</a>
+        </div>
+        <div class="card">
+          <div class="num">algorithm/</div>
+          <h3>演算法教學筆記本</h3>
+          <p>以階乘、費波那契、河內塔、DFS、BFS 示範迴圈、遞迴與圖形搜尋的基本觀念。</p>
+          <a class="more" href="https://github.com/stwater20/gold-hand-traning-programming/tree/main/algorithm">前往資料夾 →</a>
+        </div>
+        <div class="card">
+          <div class="num">contest_template/</div>
+          <h3>競賽程式模板</h3>
+          <p>可直接套用的 stdin／讀檔輸入輸出模板，方便在本地測試與正式提交間快速切換。</p>
+          <a class="more" href="https://github.com/stwater20/gold-hand-traning-programming/tree/main/contest_template">前往資料夾 →</a>
+        </div>
+        <div class="card">
+          <div class="num">domjudge_manual/</div>
+          <h3>DOMjudge 說明文件</h3>
+          <p>DOMjudge v8 線上評測系統的登入、提交、積分板使用方式，以及 Python 標準輸入輸出寫法。</p>
+          <a class="more" href="https://github.com/stwater20/gold-hand-traning-programming/tree/main/domjudge_manual">前往資料夾 →</a>
+        </div>
+        <div class="card">
+          <div class="num">domjudge_practices/</div>
+          <h3>DOMjudge 練習題</h3>
+          <p>每題含題目 PDF、範例與秘密測資、評測設定與參考解，同名 <code>.zip</code> 可直接匯入 DOMjudge。</p>
+          <a class="more" href="#practices">查看清單 →</a>
+        </div>
+        <div class="card">
+          <div class="num">domjduge_pastexam/</div>
+          <h3>歷屆試題題庫</h3>
+          <p>114 學年度術科歷屆試題（A～S 共 19 題）DOMjudge 題目包，含測資與標準解。</p>
+          <a class="more" href="#pastexam">查看題目與上傳方式 →</a>
+        </div>
+        <div class="card">
+          <div class="num">competition_documents/</div>
+          <h3>競賽官方文件</h3>
+          <p>簡章、競賽規則說明會議紀錄，以及 110～114 學年度歷屆學科與術科正式試卷。</p>
+          <a class="more" href="https://github.com/stwater20/gold-hand-traning-programming/tree/main/competition_documents">前往資料夾 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="notebooks">
+    <div class="wrap">
+      <h2><span class="dot"></span>Python 教學筆記本清單</h2>
+      <p class="section-desc">依編號循序漸進，從基礎語法到競賽常用的內建函式與資料結構。</p>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>編號</th><th>主題</th></tr></thead>
+          <tbody>
+            <tr><td>0</td><td class="topic">基礎語法：f-string、Packing/Unpacking、Shallow/Deep Copy</td></tr>
+            <tr><td>0</td><td class="topic">時間複雜度入門：泡沫排序 vs 合併排序</td></tr>
+            <tr><td>1</td><td class="topic">C/C++ 與 Python 執行速度比較</td></tr>
+            <tr><td>2</td><td class="topic">程式撰寫風格與原則</td></tr>
+            <tr><td>3</td><td class="topic">遞迴基礎</td></tr>
+            <tr><td>4</td><td class="topic">等差／等比數列與 GCD／LCM</td></tr>
+            <tr><td>5</td><td class="topic">快速 I/O（<code>sys.stdin</code>）技巧</td></tr>
+            <tr><td>6</td><td class="topic">常見效能寫法比較</td></tr>
+            <tr><td>7</td><td class="topic"><code>map</code> 內建函式</td></tr>
+            <tr><td>8</td><td class="topic"><code>zip</code> 內建函式</td></tr>
+            <tr><td>9</td><td class="topic"><code>functools.cache</code> / <code>lru_cache</code> 與動態規劃</td></tr>
+            <tr><td>10</td><td class="topic"><code>reduce</code> + <code>lambda</code></td></tr>
+            <tr><td>11</td><td class="topic"><code>filter</code> 內建函式</td></tr>
+            <tr><td>12</td><td class="topic"><code>bisect</code> 二分搜尋模組</td></tr>
+            <tr><td>13</td><td class="topic"><code>collections.defaultdict</code></td></tr>
+            <tr><td>14</td><td class="topic"><code>collections.OrderedDict</code></td></tr>
+            <tr><td>15</td><td class="topic">進位轉換</td></tr>
+            <tr><td>16</td><td class="topic">浮點數精度與 <code>Decimal</code></td></tr>
+            <tr><td>17</td><td class="topic"><code>set</code> 集合操作</td></tr>
+            <tr><td>18</td><td class="topic">List 與 List Comprehension</td></tr>
+            <tr><td>19</td><td class="topic">List 插入代價與前綴和（Prefix Sum）</td></tr>
+            <tr><td>20</td><td class="topic">佇列、堆疊與 <code>deque</code></td></tr>
+            <tr><td>21</td><td class="topic">二元樹（Binary Tree）</td></tr>
+            <tr><td>22</td><td class="topic"><code>collections.Counter</code></td></tr>
+            <tr><td>23</td><td class="topic"><code>sorted()</code>、<code>sort()</code> 與自訂比較函數</td></tr>
+            <tr><td>24</td><td class="topic">排列、組合與位元運算</td></tr>
+            <tr><td>25</td><td class="topic"><code>math</code> 模組、GCD 與質數</td></tr>
+            <tr><td>26</td><td class="topic"><code>itertools.product</code> 笛卡兒積</td></tr>
+            <tr><td>27</td><td class="topic"><code>heapq</code> 堆積與優先佇列</td></tr>
+            <tr><td>28</td><td class="topic"><code>calendar.isleap</code> 與三參數 <code>pow()</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="practices">
+    <div class="wrap">
+      <h2><span class="dot"></span>DOMjudge 練習題</h2>
+      <p class="section-desc">每題可直接以同名 <code>.zip</code> 匯入 DOMjudge 使用。</p>
+      <div class="grid">
+        <div class="card"><h3>等差數列或等比數列</h3><p>數列判斷與浮點數處理。</p></div>
+        <div class="card"><h3>階乘變化：下降階乘</h3><p>階乘與迴圈。</p></div>
+        <div class="card"><h3>Fibonacci 變化：第一個達標數</h3><p>Fibonacci 數列與門檻搜尋。</p></div>
+        <div class="card"><h3>GCD 與 LCM</h3><p>最大公因數與最小公倍數。</p></div>
+        <div class="card"><h3>河內塔變化：查詢第 k 步</h3><p>遞迴與步驟定位。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pastexam">
+    <div class="wrap">
+      <h2><span class="dot"></span>歷屆試題題庫（114 術科）</h2>
+      <p class="section-desc">
+        114 學年度商業類技藝競賽程式設計術科的 19 題（A～S），每題皆為標準
+        DOMjudge / Kattis 題目包，含樣本與秘密測資、時間限制與 Python 標準解。
+        全部 304 筆測資均以標準解驗證通過（最慢一筆 0.42s）。
+      </p>
+
+      <div class="grid" style="margin-bottom:28px;">
+        <div class="card">
+          <div class="num">上傳方式 · 逐題</div>
+          <h3>逐題匯入（最保險）</h3>
+          <p>DOMjudge 管理介面 → <strong>Problems → Import problem</strong>，選 <code>A.zip</code>～<code>S.zip</code>（可一次多選），再選要匯入的 contest。</p>
+        </div>
+        <div class="card">
+          <div class="num">上傳方式 · 批次</div>
+          <h3>批次匯入</h3>
+          <p><code>problems.zip</code> 內含 19 個題目 zip，供支援「zip of zips」的版本批次匯入；若失敗改用逐題上傳。</p>
+        </div>
+        <div class="card">
+          <div class="num">每包內容</div>
+          <h3>題目包結構</h3>
+          <p>題目 PDF、<code>domjudge-problem.ini</code>、<code>problem.yaml</code>、<code>data/sample</code> 與 <code>data/secret</code> 測資，及 <code>submissions/accepted</code> 標準解。</p>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>題</th><th>題名</th><th>測資數</th><th>時限</th></tr></thead>
+          <tbody>
+            <tr><td>A</td><td class="topic">西元年</td><td>17</td><td>3s</td></tr>
+            <tr><td>B</td><td class="topic">負數轉為正數</td><td>21</td><td>3s</td></tr>
+            <tr><td>C</td><td class="topic">奇數</td><td>20</td><td>3s</td></tr>
+            <tr><td>D</td><td class="topic">奇數加總</td><td>7</td><td>3s</td></tr>
+            <tr><td>E</td><td class="topic">數字翻轉</td><td>25</td><td>3s</td></tr>
+            <tr><td>F</td><td class="topic">hello</td><td>22</td><td>3s</td></tr>
+            <tr><td>G</td><td class="topic">字串</td><td>18</td><td>3s</td></tr>
+            <tr><td>H</td><td class="topic">棒打老虎雞吃蟲</td><td>26</td><td>3s</td></tr>
+            <tr><td>I</td><td class="topic">提款卡密碼</td><td>24</td><td>3s</td></tr>
+            <tr><td>J</td><td class="topic">IPv4 地址轉換</td><td>24</td><td>3s</td></tr>
+            <tr><td>K</td><td class="topic">電話客服中心</td><td>30</td><td>3s</td></tr>
+            <tr><td>L</td><td class="topic">投資收益</td><td>8</td><td>5s</td></tr>
+            <tr><td>M</td><td class="topic">Fibonacci 費氏數列</td><td>8</td><td>5s</td></tr>
+            <tr><td>N</td><td class="topic">二維點排序</td><td>10</td><td>8s</td></tr>
+            <tr><td>O</td><td class="topic">質數 Emirp</td><td>7</td><td>8s</td></tr>
+            <tr><td>P</td><td class="topic">質因數之和</td><td>6</td><td>5s</td></tr>
+            <tr><td>Q</td><td class="topic">完全平方數</td><td>7</td><td>5s</td></tr>
+            <tr><td>R</td><td class="topic">最小路徑</td><td>14</td><td>3s</td></tr>
+            <tr><td>S</td><td class="topic">最小生成樹</td><td>10</td><td>10s</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">
+        時限以 Python 標準解為基準放寬；若比賽只收 C/C++ 可再往下調（1～2s 亦相當寬鬆）。
+        詳細各題注意事項請見
+        <a href="https://github.com/stwater20/gold-hand-traning-programming/blob/main/domjduge_pastexam/README.md">domjduge_pastexam/README.md</a>。
+      </p>
+    </div>
+  </section>
+
+  <section id="howto">
+    <div class="wrap">
+      <h2><span class="dot"></span>建議學習路徑</h2>
+      <p class="section-desc">
+        各 <code>.ipynb</code> 可直接以 Jupyter Notebook、JupyterLab 或 VS Code 開啟閱讀與執行。
+      </p>
+      <ol class="steps">
+        <li>
+          <strong>學習 Python 基礎（0～6）</strong>
+          <span>從 <code>0_python_basics</code> 開始，依編號讀完基礎語法、時間複雜度、遞迴、快速 I/O 與效能寫法，建立競賽所需的觀念與手感。</span>
+        </li>
+        <li>
+          <strong>熟悉常用內建函式（7～28）</strong>
+          <span>逐一練習 <code>map</code>／<code>zip</code>／<code>bisect</code>／<code>heapq</code>、<code>collections</code> 家族與 <code>lru_cache</code> 等，這些是縮短解題時間的關鍵工具。</span>
+        </li>
+        <li>
+          <strong>練習演算法（<code>algorithm/</code>）</strong>
+          <span>以階乘、費波那契、河內塔、DFS、BFS 練習迴圈、遞迴與圖形搜尋的基本套路。</span>
+        </li>
+        <li>
+          <strong>準備競賽模板與評測環境</strong>
+          <span>套用 <code>contest_template/</code> 的 stdin／讀檔模板，並閱讀 <code>domjudge_manual/</code> 熟悉登入、提交與積分板操作。</span>
+        </li>
+        <li>
+          <strong>小題實戰（<code>domjudge_practices/</code>）</strong>
+          <span>匯入 5 題練習題的 <code>.zip</code>，從數列、階乘、GCD/LCM、河內塔等主題累積提交經驗。</span>
+        </li>
+        <li>
+          <strong>歷屆試題模擬（<code>domjduge_pastexam/</code>）</strong>
+          <span>以 114 術科 A～S 共 19 題進行完整模擬，先攻 A～K 的基礎題，再挑戰 L～S 的數學與圖論題，並比對標準解。</span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <p>
+        本專案採用
+        <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-Hant">CC BY-NC-SA 4.0</a>
+        授權。競賽官方文件著作權歸主辦單位所有，僅收錄供學習參考。
+      </p>
+      <p class="note">
+        © 三重商工資料處理科 林易民老師 · 陳勝舢博士 ·
+        <a href="https://github.com/stwater20/gold-hand-traning-programming">GitHub</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
