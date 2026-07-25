@@ -77,6 +77,10 @@
 | [GCD 與 LCM](domjudge_practices/gcd_lcm/) | 最大公因數與最小公倍數 |
 | [河內塔變化：查詢第 k 步](domjudge_practices/hanoi_kth_move/) | 遞迴與步驟定位 |
 
+### DOMjudge 歷屆試題題庫（[`domjduge_pastexam/`](domjduge_pastexam/)）
+
+114 學年度商業類技藝競賽程式設計術科歷屆試題（A~S，共 19 題）的 DOMjudge 題目包，每題含樣本／秘密測資與標準解，可直接匯入 DOMjudge 使用。詳細上傳方式與各題設定請見 [`domjduge_pastexam/README.md`](domjduge_pastexam/README.md)。
+
 ### 競賽官方文件（[`competition_documents/`](competition_documents/)）
 
 收錄全國高級中等學校學生商業類技藝競賽「程式設計」職種的簡章、競賽規則說明會議紀錄，以及 110～114 學年度歷屆學科與術科正式試卷。（請依官方資料為主）
