@@ -4,7 +4,7 @@
 
 ## 比賽用 VM
 
-[https://inc-s3.ntub.edu.tw/share-files/judge-vm/judge-client/2026/Windows.zip](https://inc-s3.ntub.edu.tw/share-files/judge-vm/judge-client/2026/Windows.zip)
+比賽用 VM 的下載與使用說明請見：[https://hackmd.io/@biz-pg/client-vm](https://hackmd.io/@biz-pg/client-vm)
 
 ## 教材內容說明
 
