@@ -1,7 +1,14 @@
 # 專案介紹網站（site/）
 
-本資料夾是「金手培訓 Gold Hand Programming」的介紹網站，為單一檔案的靜態頁面
+本資料夾是「金手培訓 Gold Hand Programming」的介紹網站，主體為單一檔案的靜態頁面
 （[`index.html`](index.html)），不需任何建置工具或相依套件。
+
+另含 [`decks/`](decks/) 互動教學投影片（在瀏覽器直接開啟）：
+
+- [`decks/dynamic-programming/`](decks/dynamic-programming/) — 動態規劃七大題型（34 頁簡報）
+- [`decks/recursion-paths/`](decks/recursion-paths/) — 遞迴數路徑視覺化圖解（單頁）
+
+> 投影片為 SecTools.tw 匯出檔，會透過 CDN（unpkg）載入 React，開啟時需連網。
 
 ## 本地預覽
 

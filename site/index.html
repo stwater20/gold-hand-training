@@ -182,6 +182,33 @@
     details.collapse > summary:hover { color: var(--accent); }
     details.collapse .table-scroll { border: none; border-top: 1px solid var(--border); border-radius: 0; }
 
+    /* Deck cards */
+    .decks { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+    a.deck {
+      display: flex; flex-direction: column;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--bg-card);
+      box-shadow: var(--shadow);
+      color: inherit;
+      transition: transform .14s ease, border-color .14s ease;
+    }
+    a.deck:hover { transform: translateY(-4px); border-color: var(--accent); text-decoration: none; }
+    a.deck .thumb {
+      aspect-ratio: 16 / 10;
+      background: #e9edf0 center/cover no-repeat;
+      border-bottom: 1px solid var(--border);
+    }
+    a.deck .body { padding: 16px 18px 18px; }
+    a.deck .kind {
+      font-size: 12px; font-weight: 700; letter-spacing: 1px;
+      color: var(--accent); text-transform: uppercase;
+    }
+    a.deck h3 { margin: 6px 0 4px; font-size: 18px; }
+    a.deck p { margin: 0; color: var(--text-muted); font-size: 14px; }
+    a.deck .open { margin-top: 12px; font-size: 14px; font-weight: 600; color: var(--accent-2); }
+
     /* Steps */
     ol.steps { counter-reset: step; list-style: none; padding: 0; max-width: 720px; }
     ol.steps li {
@@ -225,6 +252,7 @@
         <div class="stat"><div class="n">5</div><div class="l">演算法主題</div></div>
         <div class="stat"><div class="n">5</div><div class="l">DOMjudge 練習題</div></div>
         <div class="stat"><div class="n">19</div><div class="l">歷屆試題題庫</div></div>
+        <div class="stat"><div class="n">2</div><div class="l">互動教學投影片</div></div>
       </div>
     </div>
   </header>
@@ -279,6 +307,41 @@
           <p>簡章、競賽規則說明會議紀錄，以及 110～114 學年度歷屆學科與術科正式試卷。</p>
           <a class="more" href="https://github.com/stwater20/gold-hand-training/tree/main/competition_documents">前往資料夾 →</a>
         </div>
+        <div class="card">
+          <div class="num">decks/</div>
+          <h3>互動教學投影片</h3>
+          <p>動態規劃七大題型框架，以及遞迴數路徑的視覺化講解，可在瀏覽器直接開啟。</p>
+          <a class="more" href="#decks">開始觀看 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="decks">
+    <div class="wrap">
+      <h2><span class="dot"></span>互動教學投影片</h2>
+      <p class="section-desc">
+        在瀏覽器中直接開啟的視覺化講解，適合搭配教材延伸學習或課堂簡報使用。
+      </p>
+      <div class="decks">
+        <a class="deck" href="decks/dynamic-programming/" target="_blank" rel="noopener">
+          <div class="thumb" style="background-image:url('decks/dynamic-programming/thumb.webp')"></div>
+          <div class="body">
+            <div class="kind">簡報 · 34 頁</div>
+            <h3>動態規劃 Dynamic Programming</h3>
+            <p>從「重複計算」到「記憶答案」，一套框架套用費氏數列、零錢兌換、LIS、0/1 背包、LCS、編輯距離與矩陣鏈乘法七大經典題型。</p>
+            <div class="open">開啟簡報 →</div>
+          </div>
+        </a>
+        <a class="deck" href="decks/recursion-paths/" target="_blank" rel="noopener">
+          <div class="thumb" style="background-image:url('decks/recursion-paths/thumb.webp')"></div>
+          <div class="body">
+            <div class="kind">圖解 · 單頁</div>
+            <h3>遞迴數路徑</h3>
+            <p>以格子路徑計數為例，視覺化說明如何把大問題丟給遞迴：定義子問題、寫出轉移，並理解為何需要記憶化。</p>
+            <div class="open">開啟圖解 →</div>
+          </div>
+        </a>
       </div>
     </div>
   </section>
