@@ -146,6 +146,42 @@
     td.topic { white-space: normal; }
     code { background: rgba(128,128,128,.15); padding: 1px 6px; border-radius: 5px; font-size: .9em; }
 
+    /* Collapsible */
+    details.collapse {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg-card);
+      overflow: hidden;
+    }
+    details.collapse + details.collapse { margin-top: 14px; }
+    details.collapse > summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 16px 20px;
+      font-weight: 600;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      user-select: none;
+    }
+    details.collapse > summary::-webkit-details-marker { display: none; }
+    details.collapse > summary::before {
+      content: "▸";
+      color: var(--accent);
+      font-size: 13px;
+      transition: transform .15s ease;
+    }
+    details.collapse[open] > summary::before { transform: rotate(90deg); }
+    details.collapse > summary .count {
+      margin-left: auto;
+      font-weight: 500;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    details.collapse > summary:hover { color: var(--accent); }
+    details.collapse .table-scroll { border: none; border-top: 1px solid var(--border); border-radius: 0; }
+
     /* Steps */
     ol.steps { counter-reset: step; list-style: none; padding: 0; max-width: 720px; }
     ol.steps li {
@@ -181,7 +217,7 @@
         涵蓋基礎語法、演算法與時間複雜度、競賽解題技巧、DOMjudge 線上評測與歷屆試題。
       </p>
       <div class="cta">
-        <a class="btn primary" href="https://github.com/stwater20/gold-hand-traning-programming">前往 GitHub Repo</a>
+        <a class="btn primary" href="https://github.com/stwater20/gold-hand-training">前往 GitHub Repo</a>
         <a class="btn ghost" href="#content">瀏覽教材內容</a>
       </div>
       <div class="stats">
@@ -211,19 +247,19 @@
           <div class="num">algorithm/</div>
           <h3>演算法教學筆記本</h3>
           <p>以階乘、費波那契、河內塔、DFS、BFS 示範迴圈、遞迴與圖形搜尋的基本觀念。</p>
-          <a class="more" href="https://github.com/stwater20/gold-hand-traning-programming/tree/main/algorithm">前往資料夾 →</a>
+          <a class="more" href="https://github.com/stwater20/gold-hand-training/tree/main/algorithm">前往資料夾 →</a>
         </div>
         <div class="card">
           <div class="num">contest_template/</div>
           <h3>競賽程式模板</h3>
           <p>可直接套用的 stdin／讀檔輸入輸出模板，方便在本地測試與正式提交間快速切換。</p>
-          <a class="more" href="https://github.com/stwater20/gold-hand-traning-programming/tree/main/contest_template">前往資料夾 →</a>
+          <a class="more" href="https://github.com/stwater20/gold-hand-training/tree/main/contest_template">前往資料夾 →</a>
         </div>
         <div class="card">
           <div class="num">domjudge_manual/</div>
           <h3>DOMjudge 說明文件</h3>
           <p>DOMjudge v8 線上評測系統的登入、提交、積分板使用方式，以及 Python 標準輸入輸出寫法。</p>
-          <a class="more" href="https://github.com/stwater20/gold-hand-traning-programming/tree/main/domjudge_manual">前往資料夾 →</a>
+          <a class="more" href="https://github.com/stwater20/gold-hand-training/tree/main/domjudge_manual">前往資料夾 →</a>
         </div>
         <div class="card">
           <div class="num">domjudge_practices/</div>
@@ -241,7 +277,7 @@
           <div class="num">competition_documents/</div>
           <h3>競賽官方文件</h3>
           <p>簡章、競賽規則說明會議紀錄，以及 110～114 學年度歷屆學科與術科正式試卷。</p>
-          <a class="more" href="https://github.com/stwater20/gold-hand-traning-programming/tree/main/competition_documents">前往資料夾 →</a>
+          <a class="more" href="https://github.com/stwater20/gold-hand-training/tree/main/competition_documents">前往資料夾 →</a>
         </div>
       </div>
     </div>
@@ -251,6 +287,8 @@
     <div class="wrap">
       <h2><span class="dot"></span>Python 教學筆記本清單</h2>
       <p class="section-desc">依編號循序漸進，從基礎語法到競賽常用的內建函式與資料結構。</p>
+      <details class="collapse">
+        <summary>展開全部主題<span class="count">29 篇</span></summary>
       <div class="table-scroll">
         <table>
           <thead><tr><th>編號</th><th>主題</th></tr></thead>
@@ -288,6 +326,7 @@
           </tbody>
         </table>
       </div>
+      </details>
     </div>
   </section>
 
@@ -332,6 +371,8 @@
         </div>
       </div>
 
+      <details class="collapse">
+        <summary>展開 19 題設定（題名 · 測資數 · 時限）<span class="count">A～S</span></summary>
       <div class="table-scroll">
         <table>
           <thead><tr><th>題</th><th>題名</th><th>測資數</th><th>時限</th></tr></thead>
@@ -358,10 +399,11 @@
           </tbody>
         </table>
       </div>
+      </details>
       <p class="note">
         時限以 Python 標準解為基準放寬；若比賽只收 C/C++ 可再往下調（1～2s 亦相當寬鬆）。
         詳細各題注意事項請見
-        <a href="https://github.com/stwater20/gold-hand-traning-programming/blob/main/domjduge_pastexam/README.md">domjduge_pastexam/README.md</a>。
+        <a href="https://github.com/stwater20/gold-hand-training/blob/main/domjduge_pastexam/README.md">domjduge_pastexam/README.md</a>。
       </p>
     </div>
   </section>
@@ -410,7 +452,7 @@
       </p>
       <p class="note">
         © 三重商工資料處理科 林易民老師 · 陳勝舢博士 ·
-        <a href="https://github.com/stwater20/gold-hand-traning-programming">GitHub</a>
+        <a href="https://github.com/stwater20/gold-hand-training">GitHub</a>
       </p>
     </div>
   </footer>
